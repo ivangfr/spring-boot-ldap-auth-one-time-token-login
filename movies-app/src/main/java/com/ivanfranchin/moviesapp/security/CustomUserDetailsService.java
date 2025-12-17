@@ -44,7 +44,6 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     private String fromAsciiArraytoString(String asciiArray) {
         String[] asciiValues = asciiArray.split(",");
-
         StringBuilder sb = new StringBuilder();
         for (String value : asciiValues) {
             int asciiValue = Integer.parseInt(value.trim());
