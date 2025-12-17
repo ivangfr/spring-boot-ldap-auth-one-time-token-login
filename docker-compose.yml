@@ -20,7 +20,7 @@ services:
       - 'openldap'
 
   mailpit:
-    image: 'axllent/mailpit:v1.24.1'
+    image: 'axllent/mailpit:v1.28.0'
     container_name: 'mailpit'
     ports:
       - '1025:1025'
