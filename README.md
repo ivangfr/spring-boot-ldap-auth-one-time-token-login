@@ -1,6 +1,9 @@
 # spring-boot-ldap-auth-one-time-token-login
 
-The goal of this project is to create a [`Spring Boot`](https://docs.spring.io/spring-boot/index.html) application called `movies-app` that allows users to log in using their LDAP pre-defined account [`LDAP Authentication`](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/ldap.html) and [`One-Time Token Login`](https://docs.spring.io/spring-security/reference/servlet/authentication/onetimetoken.html).
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ivan.franchin-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ivan.franchin)
+
+The goal of this project is to create a [`Spring Boot`](https://docs.spring.io/spring-boot/index.html) application called `movies-app` that allows users to log in using their pre-defined LDAP account with [`LDAP Authentication`](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/ldap.html) and [`One-Time Token Login`](https://docs.spring.io/spring-security/reference/servlet/authentication/onetimetoken.html).
 
 ## Proof-of-Concepts & Articles
 
@@ -9,6 +12,46 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 ## Additional Readings
 
 - \[**Medium**\] [**Spring Boot App with LDAP Authentication and One-Time Token Login**](https://medium.com/@ivangfr/spring-boot-app-with-ldap-authentication-and-one-time-token-login-085bb547d877)
+
+## Project Overview
+
+```mermaid
+flowchart LR
+    subgraph users ["Users"]
+        HTTP["REST Clients"]
+        Browser["Browser"]
+    end
+
+    subgraph movies-app ["movies-app:8080\n(Spring Boot)"]
+        WebCtrl["MoviesAppController\n(/, /movies, /users)"]
+        Security["SecurityConfig\n(formLogin + oneTimeTokenLogin)"]
+        UserRepo["UserRepository\n(LDAP)"]
+        EmailSvc["EmailService\n(JavaMailSender)"]
+    end
+
+    subgraph openldap ["OpenLDAP"]
+        db[("directory\nmycompany.com")]
+    end
+
+    subgraph mailpit ["MailPit"]
+        smtp["SMTP Server\n:1025"]
+        MailUI["MailPit UI\n:8025"]
+    end
+
+    subgraph phpldapadmin ["phpLDAPadmin"]
+        LdapUI["phpLDAPadmin UI\n:6443"]
+    end
+
+    Browser -->|"accesses web UI"| WebCtrl
+    HTTP -->|"accesses web UI"| WebCtrl
+    WebCtrl -->|"secured by"| Security
+    Security -->|"queries users"| UserRepo
+    UserRepo -->|"LDAP bind/query"| db
+    Security -->|"sends one-time token"| EmailSvc
+    EmailSvc -->|"SMTP send"| smtp
+    smtp -->|"captures email"| MailUI
+    LdapUI -->|"manages entries"| db
+```
 
 ## Applications
 
@@ -40,7 +83,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 ## Import OpenLDAP Users
 
-The `LDIF` file we will use, `ldap/ldap-mycompany-com.ldif`, contains a pre-defined structure for `mycompany.com`. Basically, it has 2 groups (`admin` and `user`) and 3 users (`Ivan Franchin`, `Bill Gates` and `Steve Jobs`). Besides, it's defined that `Ivan Franchin` belongs to `admin` group, and `Bill Gates` and `Steve Jobs` belong to `user` group.
+The `LDIF` file we will use, `ldap/ldap-mycompany-com.ldif`, contains a pre-defined structure for `mycompany.com`. Basically, it has 2 groups (`admin` and `user`) and 3 users (`Ivan Franchin`, `Bill Gates` and `Steve Jobs`). Additionally, the LDIF defines that `Ivan Franchin` belongs to the `admin` group, and `Bill Gates` and `Steve Jobs` belong to the `user` group.
 ```text
 Ivan Franchin > username: ifranchin, password: 123
 Bill Gates > username: bgates, password: 123
@@ -113,7 +156,17 @@ There are two ways to import those users: by running a script or by using [`phpL
 ## Shutdown
 
 - To stop `movies-app`, go to the terminal where it's running and press `Ctrl+C`;
-- To stop and remove Docker Compose containers, network and volumes, go to a terminal and, inside `spring-boot-ldap-auth-one-time-token-login` root folder, run the command below:
+- To stop and remove Docker Compose containers, network and volumes, go to a terminal and, inside the `spring-boot-ldap-auth-one-time-token-login` root folder, run the command below:
   ```bash
   docker compose down -v
   ```
+
+## Support
+
+If you find this useful, consider buying me a coffee:
+
+<a href="https://buymeacoffee.com/ivan.franchin"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).

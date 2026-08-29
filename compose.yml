@@ -16,11 +16,9 @@ services:
       - 'PHPLDAPADMIN_LDAP_HOSTS=openldap'
     ports:
       - '6443:443'
-    depends_on:
-      - 'openldap'
 
   mailpit:
-    image: 'axllent/mailpit:v1.28.0'
+    image: 'axllent/mailpit:v1.31.0'
     container_name: 'mailpit'
     ports:
       - '1025:1025'
