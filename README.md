@@ -23,9 +23,10 @@ flowchart LR
     end
 
     subgraph movies-app ["movies-app:8080\n(Spring Boot)"]
-        WebCtrl["MoviesAppController\n(/, /movies, /users)"]
+        WebCtrl["MoviesAppController\n(/, /check-email, /movies, /users)"]
         Security["SecurityConfig\n(formLogin + oneTimeTokenLogin)"]
         UserRepo["UserRepository\n(LDAP)"]
+        OTTEmail["OneTimeTokenEmailService"]
         EmailSvc["EmailService\n(JavaMailSender)"]
     end
 
@@ -47,7 +48,8 @@ flowchart LR
     WebCtrl -->|"secured by"| Security
     Security -->|"queries users"| UserRepo
     UserRepo -->|"LDAP bind/query"| db
-    Security -->|"sends one-time token"| EmailSvc
+    Security -->|"sends one-time token"| OTTEmail
+    OTTEmail -->|"delegates to"| EmailSvc
     EmailSvc -->|"SMTP send"| smtp
     smtp -->|"captures email"| MailUI
     LdapUI -->|"manages entries"| db
@@ -160,6 +162,13 @@ There are two ways to import those users: by running a script or by using [`phpL
   ```bash
   docker compose down -v
   ```
+
+## Running Tests
+
+In a terminal, make sure you are inside the `spring-boot-ldap-auth-one-time-token-login` root folder, and run the following command:
+```bash
+./mvnw clean test --projects movies-app
+```
 
 ## Support
 
