@@ -124,7 +124,7 @@ There are two ways to import those users: by running a script or by using [`phpL
 - Import the file `ldap/ldap-mycompany-com.ldif`
 
 - You should see something like
-  ![phpldapadmin](documentation/phpldapadmin.jpg)
+  ![phpldapadmin](documentation/phpldapadmin.png)
 
 ## Running movies-app using Maven
 
@@ -185,6 +185,10 @@ This project enforces consistent Java formatting using the [Spotless](https://gi
   ```
 
 Formatting is enforced automatically during `./mvnw test`.
+
+## How to optimize GIFs and PNGs in documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
 
 ## Support
 
