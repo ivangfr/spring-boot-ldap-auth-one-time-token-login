@@ -25,7 +25,9 @@ public class CustomUserDetailsService implements UserDetailsService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User with username %s not found".formatted(username)));
 
-        Group group = groupRepository.findByGidNumber(user.getGidNumber());
+        Group group = groupRepository.findByGidNumber(user.getGidNumber())
+                .orElseThrow(() -> new UsernameNotFoundException(
+                        "Group with gidNumber %s not found for user %s".formatted(user.getGidNumber(), username)));
 
         List<SimpleGrantedAuthority> authorities = Collections.singletonList(
                 new SimpleGrantedAuthority(group.getName().toUpperCase()));
@@ -36,19 +38,29 @@ public class CustomUserDetailsService implements UserDetailsService {
     private CustomUserDetails mapUserToCustomUserDetails(User user, List<SimpleGrantedAuthority> authorities) {
         CustomUserDetails customUserDetails = new CustomUserDetails();
         customUserDetails.setUsername(user.getUsername());
-        customUserDetails.setPassword(fromAsciiArraytoString(user.getPassword()));
+        customUserDetails.setPassword(fromAsciiArraytoString(user.getPassword(), user.getUsername()));
         customUserDetails.setName(user.getUsername());
         customUserDetails.setAuthorities(authorities);
         return customUserDetails;
     }
 
-    private String fromAsciiArraytoString(String asciiArray) {
+    private String fromAsciiArraytoString(String asciiArray, String username) {
+        if (asciiArray == null || asciiArray.isBlank()) {
+            return "";
+        }
         String[] asciiValues = asciiArray.split(",");
         StringBuilder sb = new StringBuilder();
         for (String value : asciiValues) {
-            int asciiValue = Integer.parseInt(value.trim());
-            char character = (char) asciiValue;
-            sb.append(character);
+            String trimmed = value.trim();
+            if (trimmed.isEmpty()) {
+                continue;
+            }
+            try {
+                sb.append((char) Integer.parseInt(trimmed));
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(
+                        "Invalid ASCII password encoding for user %s".formatted(username), e);
+            }
         }
         return sb.toString();
     }
