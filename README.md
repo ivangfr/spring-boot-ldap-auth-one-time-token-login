@@ -79,9 +79,9 @@ flowchart LR
 
 - In a terminal, navigate to `spring-boot-ldap-auth-one-time-token-login` root folder;
 
-- Run the following command to start Docker Compose containers:
+- Run the following command to start Compose containers:
   ```bash
-  docker compose up -d
+  podman compose up -d
   ```
 
 ## Import OpenLDAP Users
@@ -159,9 +159,9 @@ There are two ways to import those users: by running a script or by using [`phpL
 ## Shutdown
 
 - To stop `movies-app`, go to the terminal where it's running and press `Ctrl+C`;
-- To stop and remove Docker Compose containers, network and volumes, go to a terminal and, inside the `spring-boot-ldap-auth-one-time-token-login` root folder, run the command below:
+- To stop and remove Compose containers, network and volumes, go to a terminal and, inside the `spring-boot-ldap-auth-one-time-token-login` root folder, run the command below:
   ```bash
-  docker compose down -v
+  podman compose down -v
   ```
 
 ## Running Tests

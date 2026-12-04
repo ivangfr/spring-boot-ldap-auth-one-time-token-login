@@ -24,19 +24,17 @@ public class CustomUserDetailsService implements UserDetailsService {
     User user =
         userRepository
             .findByUsername(username)
-            .orElseThrow(
-                () ->
-                    new UsernameNotFoundException(
-                        "User with username %s not found".formatted(username)));
+            .orElseThrow(() ->
+                new UsernameNotFoundException(
+                    "User with username %s not found".formatted(username)));
 
     Group group =
         groupRepository
             .findByGidNumber(user.getGidNumber())
-            .orElseThrow(
-                () ->
-                    new UsernameNotFoundException(
-                        "Group with gidNumber %s not found for user %s"
-                            .formatted(user.getGidNumber(), username)));
+            .orElseThrow(() ->
+                new UsernameNotFoundException(
+                    "Group with gidNumber %s not found for user %s"
+                        .formatted(user.getGidNumber(), username)));
 
     List<SimpleGrantedAuthority> authorities =
         Collections.singletonList(new SimpleGrantedAuthority(group.getName().toUpperCase()));
