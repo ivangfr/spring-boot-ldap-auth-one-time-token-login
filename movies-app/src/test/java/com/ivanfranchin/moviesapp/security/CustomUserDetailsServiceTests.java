@@ -17,7 +17,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 @SpringBootTest(classes = CustomUserDetailsService.class)
-class CustomUserDetailsServiceTest {
+class CustomUserDetailsServiceTests {
 
   @MockitoBean private UserRepository userRepository;
 

@@ -13,7 +13,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 @SpringBootTest(classes = EmailService.class)
-class EmailServiceTest {
+class EmailServiceTests {
 
   @MockitoBean private JavaMailSender mailSender;
 
