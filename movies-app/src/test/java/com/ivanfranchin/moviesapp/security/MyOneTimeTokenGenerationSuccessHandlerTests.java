@@ -21,7 +21,7 @@ import org.springframework.security.authentication.ott.OneTimeToken;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 @SpringBootTest(classes = MyOneTimeTokenGenerationSuccessHandler.class)
-class MyOneTimeTokenGenerationSuccessHandlerTest {
+class MyOneTimeTokenGenerationSuccessHandlerTests {
 
   @MockitoBean private OneTimeTokenEmailService oneTimeTokenEmailService;
 

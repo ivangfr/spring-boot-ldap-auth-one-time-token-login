@@ -10,7 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 @SpringBootTest(classes = OneTimeTokenEmailService.class)
-class OneTimeTokenEmailServiceTest {
+class OneTimeTokenEmailServiceTests {
 
   @MockitoBean private EmailService emailService;
 
